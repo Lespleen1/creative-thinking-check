@@ -359,5 +359,6 @@ function boot(d){ if (d && d.a && typeof d.step === 'number') state = Object.ass
 window.claude?.hot?.snapshot?.(() => state);
 if (window.claude?.hot?.ready) window.claude.hot.ready(boot); else boot(window.claude?.hot?.data ?? {});
 </script>
+<script>(function(){function fit(t){if(!(t instanceof HTMLTextAreaElement))return;t.style.height='auto';t.style.overflowY='hidden';t.style.height=(t.scrollHeight+t.offsetHeight-t.clientHeight)+'px'}function fitAll(){document.querySelectorAll('textarea').forEach(fit)}document.addEventListener('input',e=>fit(e.target));new MutationObserver(()=>requestAnimationFrame(fitAll)).observe(document.body,{childList:true,subtree:true});window.addEventListener('resize',fitAll);requestAnimationFrame(fitAll)})();</script>
 </body>
 </html>
