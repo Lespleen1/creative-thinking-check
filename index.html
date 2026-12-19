@@ -372,6 +372,24 @@ $('btn-reset').addEventListener('click', () => {
 function boot(d){ if (d && d.a && typeof d.step === 'number') state = Object.assign(state, d); else load(); render(); }
 window.claude?.hot?.snapshot?.(() => state);
 if (window.claude?.hot?.ready) window.claude.hot.ready(boot); else boot(window.claude?.hot?.data ?? {});
+// Staging only: set the collector URL after testing.
+const COLLECTOR_URL = '';
+if (COLLECTOR_URL) {
+  const submitRow = el('div', 'row noprint');
+  const submitButton = el('button', 'go', 'Send answers to teacher');
+  submitButton.type = 'button';
+  submitRow.appendChild(submitButton);
+  $('done').insertBefore(submitRow, $('sheet'));
+  submitButton.addEventListener('click', () => {
+    if (!state.submitId) { state.submitId = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + '-' + Math.random().toString(36).slice(2)); save(); }
+    const items = [];
+    TASKS.forEach((t, i) => { items.push({label: 'Task ' + (i + 1) + ' time (seconds)', value: String(state.t[t.id] || 0)}); t.parts.forEach(p => { if (p.sheet) items.push({label: 'Task ' + (i + 1) + ': ' + p.sheet, value: answerOf(p)}); }); });
+    const payload = {id: state.submitId, name: state.name, num: state.num, started: state.started, finished: state.finished, items: items};
+    const form = document.createElement('form'); form.method = 'POST'; form.action = COLLECTOR_URL; form.target = '_blank';
+    const input = document.createElement('input'); input.type = 'hidden'; input.name = 'payload'; input.value = JSON.stringify(payload); form.appendChild(input); document.body.appendChild(form); form.submit(); form.remove();
+    $('done-msg').textContent = 'Check the new page for confirmation. Keep your answers until it says Saved.';
+  });
+}
 </script>
 </body>
 </html>
