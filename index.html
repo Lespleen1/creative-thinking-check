@@ -373,7 +373,7 @@ function boot(d){ if (d && d.a && typeof d.step === 'number') state = Object.ass
 window.claude?.hot?.snapshot?.(() => state);
 if (window.claude?.hot?.ready) window.claude.hot.ready(boot); else boot(window.claude?.hot?.data ?? {});
 // Staging only: set the collector URL after testing.
-const COLLECTOR_URL = '';
+const COLLECTOR_URL = 'https://script.google.com/macros/s/AKfycbyF-7d6RtfFAFd6Sq2J8X84BUKPeNOOU7JNZE-OEAhss-yaQw4NqvcKrNtos4qul7IrJA/exec';
 if (COLLECTOR_URL) {
   const submitRow = el('div', 'row noprint');
   const submitButton = el('button', 'go', 'Send answers to teacher');
